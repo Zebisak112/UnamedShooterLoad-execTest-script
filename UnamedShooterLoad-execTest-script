@@ -1,0 +1,308 @@
+--[=[
+ d888b  db    db d888888b      .d888b.      db      db    db  .d8b.  
+88' Y8b 88    88   `88'        VP  `8D      88      88    88 d8' `8b 
+88      88    88    88            odD'      88      88    88 88ooo88 
+88  ooo 88    88    88          .88'        88      88    88 88~~~88 
+88. ~8~ 88b  d88   .88.        j88.         88booo. 88b  d88 88   88    @uniquadev
+ Y888P  ~Y8888P' Y888888P      888888D      Y88888P ~Y8888P' YP   YP  CONVERTER 
+]=]
+
+-- Instances: 11 | Scripts: 1 | Modules: 0 | Tags: 0
+local G2L = {};
+
+-- StarterGui.ScreenGui
+G2L["1"] = Instance.new("ScreenGui", game:GetService("Players").LocalPlayer:WaitForChild("PlayerGui"));
+G2L["1"]["ZIndexBehavior"] = Enum.ZIndexBehavior.Sibling;
+
+
+-- StarterGui.ScreenGui.Frame
+G2L["2"] = Instance.new("Frame", G2L["1"]);
+G2L["2"]["BorderSizePixel"] = 0;
+G2L["2"]["BackgroundColor3"] = Color3.fromRGB(207, 193, 193);
+G2L["2"]["Size"] = UDim2.new(0, 270, 0, 303);
+G2L["2"]["Position"] = UDim2.new(0.44899, 0, 0.38119, 0);
+G2L["2"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["2"]["Name"] = "MainFrame";
+
+
+-- StarterGui.ScreenGui.Frame.UICorner
+G2L["3"] = Instance.new("UICorner", G2L["2"]);
+
+-- StarterGui.ScreenGui.Frame.LoadingCircle
+G2L["4"] = Instance.new("ImageLabel", G2L["2"]);
+G2L["4"]["BorderSizePixel"] = 0;
+G2L["4"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["4"]["AnchorPoint"] = Vector2.new(0.5, 0.5);
+G2L["4"]["Image"] = "rbxassetid://9753762465";
+G2L["4"]["Size"] = UDim2.new(0, 50, 0, 50);
+G2L["4"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["4"]["BackgroundTransparency"] = 1;
+G2L["4"]["Name"] = "LoadingCircle";
+G2L["4"]["Position"] = UDim2.new(0.5, 0, 0.5, 0);
+
+-- StarterGui.ScreenGui.Frame.LoadingText
+G2L["5"] = Instance.new("TextLabel", G2L["2"]);
+G2L["5"]["BorderSizePixel"] = 0;
+G2L["5"]["TextSize"] = 14;
+G2L["5"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["5"]["FontFace"] = Font.new([[rbxasset://fonts/families/SourceSansPro.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+G2L["5"]["TextColor3"] = Color3.fromRGB(0, 0, 0); -- Black text
+G2L["5"]["BackgroundTransparency"] = 1;
+G2L["5"]["AnchorPoint"] = Vector2.new(0.5, 0.5);
+G2L["5"]["Size"] = UDim2.new(0.8, 0, 0, 20);
+G2L["5"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["5"]["Text"] = "Testing executor...";
+G2L["5"]["Name"] = "LoadingText";
+G2L["5"]["Position"] = UDim2.new(0.5, 0, 0.65, 0);
+
+-- StarterGui.ScreenGui.Frame.ResultTitle
+G2L["6"] = Instance.new("TextLabel", G2L["2"]);
+G2L["6"]["BorderSizePixel"] = 0;
+G2L["6"]["TextSize"] = 18;
+G2L["6"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["6"]["FontFace"] = Font.new([[rbxasset://fonts/families/SourceSansPro.json]], Enum.FontWeight.Bold, Enum.FontStyle.Normal);
+G2L["6"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["6"]["BackgroundTransparency"] = 1;
+G2L["6"]["AnchorPoint"] = Vector2.new(0.5, 0.3);
+G2L["6"]["Size"] = UDim2.new(0.8, 0, 0, 30);
+G2L["6"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["6"]["Text"] = "";
+G2L["6"]["Name"] = "ResultTitle";
+G2L["6"]["Position"] = UDim2.new(0.5, 0, 0.3, 0);
+G2L["6"]["Visible"] = false;
+
+-- StarterGui.ScreenGui.Frame.ExecutorName
+G2L["7"] = Instance.new("TextLabel", G2L["2"]);
+G2L["7"]["BorderSizePixel"] = 0;
+G2L["7"]["TextSize"] = 16;
+G2L["7"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["7"]["FontFace"] = Font.new([[rbxasset://fonts/families/SourceSansPro.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+G2L["7"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["7"]["BackgroundTransparency"] = 1;
+G2L["7"]["AnchorPoint"] = Vector2.new(0.5, 0.4);
+G2L["7"]["Size"] = UDim2.new(0.8, 0, 0, 25);
+G2L["7"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["7"]["Text"] = "";
+G2L["7"]["Name"] = "ExecutorName";
+G2L["7"]["Position"] = UDim2.new(0.5, 0, 0.4, 0);
+G2L["7"]["Visible"] = false;
+
+-- StarterGui.ScreenGui.Frame.StatusText
+G2L["8"] = Instance.new("TextLabel", G2L["2"]);
+G2L["8"]["BorderSizePixel"] = 0;
+G2L["8"]["TextSize"] = 14;
+G2L["8"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["8"]["FontFace"] = Font.new([[rbxasset://fonts/families/SourceSansPro.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+G2L["8"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["8"]["BackgroundTransparency"] = 1;
+G2L["8"]["AnchorPoint"] = Vector2.new(0.5, 0.5);
+G2L["8"]["Size"] = UDim2.new(0.8, 0, 0, 60);
+G2L["8"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["8"]["Text"] = "";
+G2L["8"]["Name"] = "StatusText";
+G2L["8"]["Position"] = UDim2.new(0.5, 0, 0.5, 0);
+G2L["8"]["Visible"] = false;
+G2L["8"]["TextWrapped"] = true;
+
+-- StarterGui.ScreenGui.Frame.MissingFunctions
+G2L["9"] = Instance.new("TextLabel", G2L["2"]);
+G2L["9"]["BorderSizePixel"] = 0;
+G2L["9"]["TextSize"] = 12;
+G2L["9"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["9"]["FontFace"] = Font.new([[rbxasset://fonts/families/SourceSansPro.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+G2L["9"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["9"]["BackgroundTransparency"] = 1;
+G2L["9"]["AnchorPoint"] = Vector2.new(0.5, 0.7);
+G2L["9"]["Size"] = UDim2.new(0.8, 0, 0, 80);
+G2L["9"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["9"]["Text"] = "";
+G2L["9"]["Name"] = "MissingFunctions";
+G2L["9"]["Position"] = UDim2.new(0.5, 0, 0.7, 0);
+G2L["9"]["Visible"] = false;
+G2L["9"]["TextWrapped"] = true;
+
+-- StarterGui.ScreenGui.Frame.CountdownText
+G2L["a"] = Instance.new("TextLabel", G2L["2"]);
+G2L["a"]["BorderSizePixel"] = 0;
+G2L["a"]["TextSize"] = 12;
+G2L["a"]["BackgroundColor3"] = Color3.fromRGB(255, 255, 255);
+G2L["a"]["FontFace"] = Font.new([[rbxasset://fonts/families/SourceSansPro.json]], Enum.FontWeight.Regular, Enum.FontStyle.Normal);
+G2L["a"]["TextColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["a"]["BackgroundTransparency"] = 1;
+G2L["a"]["AnchorPoint"] = Vector2.new(0.5, 0.9);
+G2L["a"]["Size"] = UDim2.new(0.8, 0, 0, 20);
+G2L["a"]["BorderColor3"] = Color3.fromRGB(0, 0, 0);
+G2L["a"]["Text"] = "";
+G2L["a"]["Name"] = "CountdownText";
+G2L["a"]["Position"] = UDim2.new(0.5, 0, 0.9, 0);
+G2L["a"]["Visible"] = false;
+
+-- StarterGui.ScreenGui.LocalScript
+G2L["b"] = Instance.new("LocalScript", G2L["1"]);
+
+-- Local Script
+local function C_b()
+    local script = G2L["b"]
+    local mainFrame = G2L["2"]
+    local loadingCircle = G2L["4"]
+    local loadingText = G2L["5"]
+    local resultTitle = G2L["6"]
+    local executorName = G2L["7"]
+    local statusText = G2L["8"]
+    local missingFunctions = G2L["9"]
+    local countdownText = G2L["a"]
+    
+    -- Function to get a global
+    local function getGlobal(path)
+        local value = getfenv(0)
+        while value ~= nil and path ~= "" do
+            local name, nextValue = string.match(path, "^([^.]+)%.?(.*)$")
+            value = value[name]
+            path = nextValue
+        end
+        return value
+    end
+    
+    -- Animate loading circle
+    local spinSpeed = 2
+    local startTime = tick()
+    
+    local function updateLoading()
+        while loadingCircle.Visible do
+            local elapsed = tick() - startTime
+            local rotation = elapsed * 360 * spinSpeed
+            loadingCircle.Rotation = rotation % 360
+            task.wait()
+        end
+    end
+    
+    task.spawn(updateLoading)
+    
+    -- Wait 5 seconds for loading effect
+    for i = 5, 1, -1 do
+        loadingText.Text = "Testing executor... (" .. i .. "s)"
+        task.wait(1)
+    end
+    
+    -- Hide loading elements
+    loadingCircle.Visible = false
+    loadingText.Visible = false
+    
+    -- Show result elements
+    resultTitle.Visible = true
+    executorName.Visible = true
+    statusText.Visible = true
+    countdownText.Visible = true
+    
+    -- Get executor name
+    local execName = "Unknown Executor"
+    if identifyexecutor then
+        local name, version = identifyexecutor()
+        if name then
+            execName = name
+            if version then
+                execName = execName .. " v" .. version
+            end
+        end
+    elseif getexecutorname then
+        local name = getexecutorname()
+        if name then
+            execName = name
+        end
+    end
+    
+    -- Check essential functions
+    local mustHaveFunctions = {
+        "Drawing",
+        "Drawing.new",
+        "hookmetamethod", 
+        "hookfunction",
+        "getnamecallmethod",
+        "getthreadidentity",
+        "setthreadidentity",
+        "checkcaller",
+        "getrenv",
+        "getgc",
+        "cloneref",
+        "compareinstances",
+        "getrenderproperty",
+        "setrenderproperty",
+        "isrenderobj",
+        "getsenv"
+    }
+    
+    local missing = {}
+    for _, func in ipairs(mustHaveFunctions) do
+        if getGlobal(func) == nil then
+            table.insert(missing, func)
+        end
+    end
+    
+    local isSupported = (#missing == 0)
+    
+    -- Display results
+    executorName.Text = execName
+    
+    if isSupported then
+        -- All functions available
+        resultTitle.Text = "✅ Executor Supported"
+        resultTitle.TextColor3 = Color3.fromRGB(0, 128, 0) -- Green
+        statusText.Text = "All essential functions for Silent Aim & ESP are available."
+        missingFunctions.Visible = false
+    else
+        -- Some functions missing
+        resultTitle.Text = "❌ Executor Not Supported"
+        resultTitle.TextColor3 = Color3.fromRGB(255, 0, 0) -- Red
+        statusText.Text = "Missing " .. #missing .. " essential functions."
+        
+        -- Show missing functions
+        missingFunctions.Visible = true
+        local missingText = "Missing Functions:\n"
+        for i, func in ipairs(missing) do
+            if i <= 5 then
+                missingText = missingText .. "• " .. func .. "\n"
+            elseif i == 6 then
+                missingText = missingText .. "• ... and " .. (#missing - 5) .. " more"
+                break
+            end
+        end
+        missingFunctions.Text = missingText
+    end
+    
+    -- Start 15 second countdown with different messages
+    for i = 15, 1, -1 do
+        if isSupported then
+            countdownText.Text = "Loading loader in " .. i .. " seconds..."
+        else
+            countdownText.Text = "Closing in " .. i .. " seconds..."
+        end
+        task.wait(1)
+    end
+    
+    -- Change all text to white
+    local textLabels = {resultTitle, executorName, statusText, missingFunctions, countdownText}
+    for _, label in ipairs(textLabels) do
+        if label then
+            label.TextColor3 = Color3.fromRGB(255, 255, 255) -- White text
+        end
+    end
+    
+    -- Close the UI
+    script.Parent:Destroy()
+    
+    -- Only load the script if executor is supported
+    if isSupported then
+        print("Loading Loader...")
+        local success, error = pcall(function()
+            loadstring(game:HttpGet('https://raw.githubusercontent.com/Zebisak112/Luder/refs/heads/main/Lodderr.txt', true))()
+        end)
+        
+        if not success then
+            warn("Failed to load script: " .. tostring(error))
+        end
+    end
+end
+
+task.spawn(C_b);
+
+return G2L["1"], require;
